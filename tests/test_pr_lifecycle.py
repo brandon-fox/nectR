@@ -359,7 +359,7 @@ def test_parse_gh_pr_payload_and_execute_lifecycle_actions_and_cli(
     )
     assert rc_dry == 0
     assert [c[0] for c in port.calls] == ["list_open_prs"]
-    assert "GITHUB_TOKEN" in summary_file.read_text(encoding="utf-8")
+    assert "auto-rebase.yml" in summary_file.read_text(encoding="utf-8")
 
     # Live CLI reconcile with --has-pat
     port_live = _RecordingPort([conflicted, stale_close, behind])

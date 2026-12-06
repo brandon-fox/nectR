@@ -437,8 +437,8 @@ def plan_pr_lifecycle_actions(
                 LifecycleAction(
                     next_to_rebase.number,
                     LifecycleActionKind.SKIP_REBASE_NO_PAT,
-                    "Skipped automated rebase because PR_LIFECYCLE_TOKEN is not configured "
-                    "(rebasing with GITHUB_TOKEN suppresses required pull_request & CodeQL checks).",
+                    "Skipped lifecycle rebase: rebasing is handled by auto-rebase.yml, "
+                    "which needs its GitHub App (REBASE_APP_ID) configured.",
                 )
             )
 
@@ -676,9 +676,8 @@ def _write_step_summary(lines: Sequence[str], *, has_pat_token: bool) -> None:
     body = ["## nectR PR Lifecycle Reconciliation", ""]
     if not has_pat_token:
         body.append(
-            "> **Note:** Running with fallback `GITHUB_TOKEN`. Configure repository secret "
-            "`PR_LIFECYCLE_TOKEN` (fine-grained PAT with `Contents: write`, `Pull requests: write`, "
-            "`Workflows: write`) to enable autonomous remote `BEHIND` branch rebasing and check re-triggers."
+            "> **Note:** Lifecycle rebasing is off. `BEHIND` branches are rebased by "
+            "`auto-rebase.yml`, which needs its GitHub App (`REBASE_APP_ID`) configured."
         )
         body.append("")
     if lines:
