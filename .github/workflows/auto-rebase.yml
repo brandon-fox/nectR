@@ -36,7 +36,7 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
-    uses: brandon-fox/brandon-fox.github.io/.github/workflows/signed-rebase.yml@4f301d85609dda34697df056bea81be035415d7b # main
+    uses: brandon-fox/brandon-fox.github.io/.github/workflows/signed-rebase.yml@3ba8539ac0e887872f5cff7a815d06181cea0f80 # main
     with:
       ci-workflows: ''
       pr-numbers: ${{ inputs.pr-numbers || '' }}
