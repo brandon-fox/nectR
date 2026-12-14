@@ -19,7 +19,7 @@ repos:
         stages: [pre-commit]
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.7
     hooks:
       - id: ruff-check
         name: ruff check (src, tests, features)
@@ -33,7 +33,7 @@ repos:
         stages: [pre-commit]
 
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 0.39.0
+    rev: 0.40.0
     hooks:
       - id: check-jsonschema
         name: check-jsonschema (docs/planning/decisions.yaml)
